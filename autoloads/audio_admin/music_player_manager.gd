@@ -16,7 +16,7 @@ func play_music(music_stream:AudioStream, crossfade_duration:float = 0):
 	current_track_fade_out_tween.tween_property(active_music_player, "volume_db", INAUDIBLE_VOLUME_DB, crossfade_duration)
 	current_track_fade_out_tween.tween_callback(active_music_player.stop)
 	
-	#Fade in the new one
+	#Fade in the new one (in parallel with the fade out)
 	inactive_music_player.volume_db = INAUDIBLE_VOLUME_DB
 	new_track_fade_in_tween = TweenUtilities.kill_and_recreate_tween(self, new_track_fade_in_tween)
 	new_track_fade_in_tween.tween_property(inactive_music_player, "volume_db", FULL_VOLUME_DB, crossfade_duration)

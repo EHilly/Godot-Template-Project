@@ -23,14 +23,17 @@ func _ready() -> void:
 	play_button.grab_focus.call_deferred()
 	
 	AudioAdmin.music_player_manager.play_music(main_menu_music_stream, 0)
+	
+	print(get_tree().current_scene.name)
+	print(get_tree().root.name)
 
 
 func _on_play_button_was_pressed():
 	Transitions.animate_diamond_wipe(Color.TRANSPARENT, Color.BLACK, 0.5)
 	await Transitions.animation_finished
 	Transitions.animate_diamond_wipe(Color.BLACK, Color.TRANSPARENT, 0.5)
-	get_tree().change_scene_to_packed(scene_to_load_when_play_button_is_pressed)
-	
+	#get_tree().change_scene_to_packed(scene_to_load_when_play_button_is_pressed)
+	GameSceneAdmin.change_game_scene(GameSceneAdmin.GameSceneID.TEST_SCENE)
 
 func _on_options_button_was_pressed():
 	pass

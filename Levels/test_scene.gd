@@ -22,4 +22,3 @@ func _input(event: InputEvent) -> void:
 		AudioAdmin.sfx_player_manager.play_sound_effect(short_beep_sound_effect)
 	elif (event.is_action_pressed("secondary_action")):
 		AudioAdmin.sfx_player_manager.play_sound_effect(click_sound_effect)
-	

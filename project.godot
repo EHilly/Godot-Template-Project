@@ -23,6 +23,7 @@ buses/default_bus_layout="res://autoloads/audio_admin/default_bus_layout.tres"
 AudioAdmin="*uid://bnj6ffacgsp30"
 Transitions="*uid://bm4eti4c7pyko"
 InputDeviceDetector="*uid://hp1tj1klxt5"
+GameSceneAdmin="*uid://b6rxlfkhy1tsh"
 
 [display]
 

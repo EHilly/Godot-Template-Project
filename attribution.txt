@@ -1,3 +1,6 @@
+=== Images ===
+kenney.nl/assets/input-prompts -- License: CC0
+
 === Music ===
 Loop_Fighting_Evil_Mummies_04.wav by LittleRobotSoundFactory -- https://freesound.org/s/320965/ -- License: Attribution 4.0
 Loop_NeverLettingGo_00.wav by LittleRobotSoundFactory -- https://freesound.org/s/323916/ -- License: Attribution 4.0

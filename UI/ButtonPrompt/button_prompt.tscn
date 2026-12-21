@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cyd1rtdv1oer7"]
+
+[ext_resource type="Script" uid="uid://bb5x82jjw4m6t" path="res://UI/ButtonPrompt/button_prompt.gd" id="1_4p1nd"]
+
+[node name="ButtonPrompt" type="Sprite2D" unique_id=112413055]
+visible = false
+script = ExtResource("1_4p1nd")

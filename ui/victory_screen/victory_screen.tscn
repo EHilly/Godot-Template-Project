@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dc13fl0kuwqm5"]
+
+[ext_resource type="Script" uid="uid://mtwrh6u0x7ci" path="res://ui/victory_screen/victory_screen.gd" id="1_axvl8"]
+[ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://general/sprite/white_square.png" id="3_3o47h"]
+
+[node name="VictoryScreen" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("restart_button")]
+script = ExtResource("1_axvl8")
+restart_button = NodePath("MarginContainer/ButtonsVBox/RestartButton")
+
+[node name="BackgroundImage" type="TextureRect" parent="." unique_id=101043291]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_3o47h")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=497908361]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -440.0
+offset_top = -120.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ButtonsVBox" type="VBoxContainer" parent="MarginContainer" unique_id=1674418442]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="RestartButton" type="Button" parent="MarginContainer/ButtonsVBox" unique_id=1064944007]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 34
+text = "RESTART"

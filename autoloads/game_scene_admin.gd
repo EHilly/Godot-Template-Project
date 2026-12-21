@@ -4,11 +4,15 @@ extends Node
 enum GameSceneID {
 	MAIN_MENU,
 	TEST_SCENE,
+	VICTORY_SCREEN,
+	GAME_OVER_SCREEN,
 }
 
 const PACKED_GAME_SCENE_UIDS_BY_GAME_SCENE_ID: Dictionary[GameSceneID, String] = {
 	GameSceneID.MAIN_MENU : "uid://dvobonlj2bvbe",
 	GameSceneID.TEST_SCENE : "uid://du6nmhclrgepo",
+	GameSceneID.VICTORY_SCREEN : "uid://dc13fl0kuwqm5",
+	GameSceneID.GAME_OVER_SCREEN : "uid://b2kwgm422lcsn",
 }
 
 func change_game_scene(new_game_scene_id: GameSceneID):

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chp5778a8vayt"
-path="res://.godot/imported/white_square.png-d237670b082e5fd050f3cbc164502190.ctex"
+uid="uid://cv3wjjnjp6k3k"
+path="res://.godot/imported/nintendo-switch-2_sheet_double.png-a10d4c74dbaf3b550fd1ab1e0799be86.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://General/Sprites/white_square.png"
-dest_files=["res://.godot/imported/white_square.png-d237670b082e5fd050f3cbc164502190.ctex"]
+source_file="res://ui/button_prompt/nintendo-switch-2_sheet_double.png"
+dest_files=["res://.godot/imported/nintendo-switch-2_sheet_double.png-a10d4c74dbaf3b550fd1ab1e0799be86.ctex"]
 
 [params]
 

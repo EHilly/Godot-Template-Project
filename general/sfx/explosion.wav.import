@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://jxgmvqs7wkyv"
-path="res://.godot/imported/woosh.wav-44c792cd9ea838f7ed610bb5b5c4b2f5.sample"
+uid="uid://dal8e74gklhpl"
+path="res://.godot/imported/explosion.wav-b403085d9abecaa61fd6f818d024e77e.sample"
 
 [deps]
 
-source_file="res://General/SoundEffects/woosh.wav"
-dest_files=["res://.godot/imported/woosh.wav-44c792cd9ea838f7ed610bb5b5c4b2f5.sample"]
+source_file="res://general/sfx/explosion.wav"
+dest_files=["res://.godot/imported/explosion.wav-b403085d9abecaa61fd6f818d024e77e.sample"]
 
 [params]
 

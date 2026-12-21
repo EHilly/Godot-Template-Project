@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bhgdiqhkva4rt"]
 
-[ext_resource type="Script" uid="uid://bxutttvgrbrgu" path="res://UI/MainMenu/submenu.gd" id="1_a7eqm"]
-[ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://General/Sprites/white_square.png" id="2_6v0vv"]
-[ext_resource type="Theme" uid="uid://ba624b86ssus5" path="res://UI/master_theme.tres" id="3_l3rm0"]
+[ext_resource type="Script" uid="uid://bxutttvgrbrgu" path="res://ui/main_menu/submenu.gd" id="1_ak046"]
+[ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://general/sprite/white_square.png" id="2_tkvcd"]
+[ext_resource type="Theme" uid="uid://ba624b86ssus5" path="res://ui/master_theme.tres" id="3_0esc0"]
 
 [node name="CreditsSubmenu" type="CanvasLayer" unique_id=1672638096]
-script = ExtResource("1_a7eqm")
+script = ExtResource("1_ak046")
 
 [node name="BackgroundImage" type="TextureRect" parent="." unique_id=101043291]
 anchors_preset = 15
@@ -13,7 +13,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_6v0vv")
+texture = ExtResource("2_tkvcd")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="BackgroundImage" unique_id=1674418442]
 custom_minimum_size = Vector2(600, 400)
@@ -32,7 +32,7 @@ theme_override_constants/separation = 10
 [node name="Title" type="Label" parent="BackgroundImage/VBoxContainer" unique_id=852439238]
 layout_mode = 2
 size_flags_horizontal = 4
-theme = ExtResource("3_l3rm0")
+theme = ExtResource("3_0esc0")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 128
 text = "CREDITS"
@@ -52,7 +52,7 @@ theme_override_constants/margin_bottom = 20
 [node name="CreditsText" type="Label" parent="BackgroundImage/VBoxContainer/PanelContainer/MarginContainer" unique_id=1560561600]
 custom_maximum_size = Vector2(-1, 800)
 layout_mode = 2
-theme = ExtResource("3_l3rm0")
+theme = ExtResource("3_0esc0")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 22
 text = "=== Music ===

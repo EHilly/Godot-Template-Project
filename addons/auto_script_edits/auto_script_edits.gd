@@ -58,7 +58,7 @@ func _on_opened_new_script(script:Script, script_filename:String):
 		var script_filename_without_extension = script_filename.split(".")[0]
 		var pascal_case_class_name = _convert_snake_case_to_pascal_case(script_filename_without_extension)
 		
-		if (script.resource_path.contains("Autoloads/")):
+		if (script.resource_path.contains("utoload")):
 			new_source_code = new_source_code.replace("extends ", ("# This is an autoload named %s\nextends " % pascal_case_class_name))
 		else:
 			new_source_code = new_source_code.replace("extends ", ("class_name %s\nextends " % pascal_case_class_name))

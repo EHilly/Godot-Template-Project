@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://cdhk6llypaqfc"
-path="res://.godot/imported/Loop_Fighting_Evil_Mummies_04.wav-c79ff45b7208957297f9f3424c081096.sample"
+path="res://.godot/imported/Loop_Fighting_Evil_Mummies_04.wav-b0ee5cccffc2d19315170339a458adfd.sample"
 
 [deps]
 
-source_file="res://General/Music/Loop_Fighting_Evil_Mummies_04.wav"
-dest_files=["res://.godot/imported/Loop_Fighting_Evil_Mummies_04.wav-c79ff45b7208957297f9f3424c081096.sample"]
+source_file="res://general/music/Loop_Fighting_Evil_Mummies_04.wav"
+dest_files=["res://.godot/imported/Loop_Fighting_Evil_Mummies_04.wav-b0ee5cccffc2d19315170339a458adfd.sample"]
 
 [params]
 

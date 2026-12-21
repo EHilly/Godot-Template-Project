@@ -9,6 +9,7 @@ extends Node2D
 
 func _ready() -> void:
 	AudioAdmin.music_player_manager.play_music(music_stream)
+	
 
 func _input(event: InputEvent) -> void:
 	if (event.is_action_pressed("up")):

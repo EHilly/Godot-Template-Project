@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://ce2vcfwkb6xyr"
-path="res://.godot/imported/short_beep.wav-1449e626dce0f1d5936a70ee7e668605.sample"
+path="res://.godot/imported/short_beep.wav-5e6fd57a351333ee5e467ecfcfda9104.sample"
 
 [deps]
 
-source_file="res://General/SoundEffects/short_beep.wav"
-dest_files=["res://.godot/imported/short_beep.wav-1449e626dce0f1d5936a70ee7e668605.sample"]
+source_file="res://general/sfx/short_beep.wav"
+dest_files=["res://.godot/imported/short_beep.wav-5e6fd57a351333ee5e467ecfcfda9104.sample"]
 
 [params]
 

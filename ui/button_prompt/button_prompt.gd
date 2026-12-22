@@ -13,7 +13,7 @@ var _movement_tween: Tween
 func show_and_animate():
 	offset = Vector2(0, 0)
 	visible = true
-	_movement_tween = TweenUtilities.kill_and_recreate_tween(self, _movement_tween)
+	_movement_tween = TweenUtilities.kill_and_recreate_tween(_movement_tween, self)
 	_movement_tween.set_loops()
 	_movement_tween.tween_property(self, "offset", animation_target_offset, animation_one_way_duration)
 	_movement_tween.tween_property(self, "offset", Vector2.ZERO, animation_one_way_duration)

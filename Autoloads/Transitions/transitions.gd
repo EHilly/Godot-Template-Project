@@ -11,7 +11,7 @@ func animate_diamond_wipe(start_color:Color, end_color:Color, duration:float):
 	if _animation_progress_tween != null and _animation_progress_tween.is_running():
 		push_warning("Tried to start transition animation while one was already running")
 	else:
-		_animation_progress_tween = TweenUtilities.kill_and_recreate_tween(self, _animation_progress_tween)
+		_animation_progress_tween = TweenUtilities.kill_and_recreate_tween(_animation_progress_tween, self)
 		
 		screen_cover.material.set_shader_parameter("progress", 0.0)
 		screen_cover.material.set_shader_parameter("start_color", start_color)

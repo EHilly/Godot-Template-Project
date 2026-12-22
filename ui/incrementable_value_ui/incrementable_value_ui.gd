@@ -63,6 +63,6 @@ func _physics_process(_delta: float) -> void:
 
 func _disable_repeated_horizontal_input_and_reenable_after_delay(delay: float):
 	should_act_on_repeated_horizontal_input = false
-	repeated_horizontal_input_timer_tween = TweenUtilities.kill_and_recreate_tween(self, repeated_horizontal_input_timer_tween)
+	repeated_horizontal_input_timer_tween = TweenUtilities.kill_and_recreate_tween(repeated_horizontal_input_timer_tween, self)
 	repeated_horizontal_input_timer_tween.tween_interval(delay)
 	repeated_horizontal_input_timer_tween.tween_callback(func(): should_act_on_repeated_horizontal_input = true)

@@ -1,7 +1,7 @@
 class_name TweenUtilities
 extends Node
 
-static func kill_and_recreate_tween(node:Node, tween:Tween) -> Tween:
+static func kill_and_recreate_tween(tween:Tween, new_parent_node_of_tween:Node) -> Tween:
 	if (tween != null):
 		tween.kill()
-	return node.create_tween()
+	return new_parent_node_of_tween.create_tween()

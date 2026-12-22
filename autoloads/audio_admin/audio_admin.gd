@@ -14,17 +14,17 @@ func _ready() -> void:
 	assert(AudioServer.get_bus_index(SFX_BUS_NAME) != -1)
 	assert(AudioServer.get_bus_index(MUSIC_BUS_NAME) != -1)
 	
-	ConfigSettings.sfx_volume_proportion_changed.connect(_on_config_settings_sfx_volume_proportion_changed)
-	ConfigSettings.music_volume_proportion_changed.connect(_on_config_settings_music_volume_proportion_changed)
+	ConfigSettings.sfx_volume_proportion.value_changed.connect(_on_config_settings_sfx_volume_proportion_changed)
+	ConfigSettings.music_volume_proportion.value_changed.connect(_on_config_settings_music_volume_proportion_changed)
 	_set_bus_volume_to_proportion(SFX_BUS_NAME, ConfigSettings.sfx_volume_proportion)
 	_set_bus_volume_to_proportion(MUSIC_BUS_NAME, ConfigSettings.music_volume_proportion)
 
-func _on_config_settings_sfx_volume_proportion_changed(new_sfx_proportion: float):
-	_set_bus_volume_to_proportion(SFX_BUS_NAME, new_sfx_proportion)
+func _on_config_settings_sfx_volume_proportion_changed(sfx_volume_proportion: Proportion):
+	_set_bus_volume_to_proportion(SFX_BUS_NAME, sfx_volume_proportion)
 
-func _on_config_settings_music_volume_proportion_changed(new_volume_proportion: float):
-	_set_bus_volume_to_proportion(MUSIC_BUS_NAME, new_volume_proportion)
+func _on_config_settings_music_volume_proportion_changed(music_volume_proportion: Proportion):
+	_set_bus_volume_to_proportion(MUSIC_BUS_NAME, music_volume_proportion)
 
-func _set_bus_volume_to_proportion(bus_name: StringName, volume_proportion: float):
-	var desired_linear_volume = lerpf(db_to_linear(INAUDIBLE_VOLUME_DB), db_to_linear(MAX_VOLUME_DB), volume_proportion)
+func _set_bus_volume_to_proportion(bus_name: StringName, volume_proportion: Proportion):
+	var desired_linear_volume = lerpf(db_to_linear(INAUDIBLE_VOLUME_DB), db_to_linear(MAX_VOLUME_DB), volume_proportion.value)
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(bus_name), desired_linear_volume)

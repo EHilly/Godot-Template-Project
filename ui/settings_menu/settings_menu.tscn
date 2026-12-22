@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bwslel0p2trhy"]
 
 [ext_resource type="Script" uid="uid://c755qf8cmeakh" path="res://ui/settings_menu/settings_menu.gd" id="1_2adas"]
+[ext_resource type="AudioStream" uid="uid://dw75bhqaj3dqx" path="res://ui/main_menu/Loop_NeverLettingGo_00.wav" id="2_424ss"]
 [ext_resource type="PackedScene" uid="uid://balkif8xlldj2" path="res://ui/incrementable_value_ui/incrementable_value_ui.tscn" id="2_kvsec"]
 [ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://general/sprite/white_square.png" id="2_p5t8g"]
 
@@ -9,6 +10,7 @@ script = ExtResource("1_2adas")
 resume_button = NodePath("VBox/ResumeButton")
 music_volume_incrementable_value_ui = NodePath("VBox/MusicVolumeHBox/MusicVolumeUI")
 sfx_volume_incrementable_value_ui = NodePath("VBox/SfxVolumeHBox/SfxVolumeUI")
+test_stream = ExtResource("2_424ss")
 
 [node name="BackgroundImage" type="TextureRect" parent="." unique_id=101043291]
 self_modulate = Color(1, 1, 1, 0)

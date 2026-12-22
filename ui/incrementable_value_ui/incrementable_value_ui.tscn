@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://balkif8xlldj2"]
+
+[ext_resource type="Texture2D" uid="uid://dw7618at1c3m4" path="res://ui/incrementable_value_ui/flairs_sheet_double.png" id="1_hopu7"]
+[ext_resource type="Script" uid="uid://cwyumgag7gtb2" path="res://ui/incrementable_value_ui/incrementable_value_ui.gd" id="1_ljrh4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hopu7"]
+atlas = ExtResource("1_hopu7")
+region = Rect2(128, 808, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ljrh4"]
+atlas = ExtResource("1_hopu7")
+region = Rect2(1152, 40, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_44eob"]
+atlas = ExtResource("1_hopu7")
+region = Rect2(352, 808, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bbkgs"]
+atlas = ExtResource("1_hopu7")
+region = Rect2(1248, 40, 32, 48)
+
+[node name="IncrementableValueUI" type="MarginContainer" unique_id=1244436417 node_paths=PackedStringArray("left_button", "right_button", "value_label")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.5
+offset_top = -11.166667
+offset_right = 16.5
+offset_bottom = 11.166667
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 2
+script = ExtResource("1_ljrh4")
+left_button = NodePath("HBoxContainer/LeftButton")
+right_button = NodePath("HBoxContainer/RightButton")
+value_label = NodePath("HBoxContainer/ValueLabel")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1951787485]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="LeftButton" type="TextureButton" parent="HBoxContainer" unique_id=1485181978]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+offset_transform_enabled = true
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_hopu7")
+texture_disabled = SubResource("AtlasTexture_ljrh4")
+
+[node name="ValueLabel" type="Label" parent="HBoxContainer" unique_id=1118391796]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/outline_size = 21
+theme_override_font_sizes/font_size = 58
+text = "100%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightButton" type="TextureButton" parent="HBoxContainer" unique_id=427322245]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_44eob")
+texture_disabled = SubResource("AtlasTexture_bbkgs")

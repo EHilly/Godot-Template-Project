@@ -24,6 +24,7 @@ AudioAdmin="*uid://bnj6ffacgsp30"
 Transitions="*uid://bm4eti4c7pyko"
 InputDeviceDetector="*uid://hp1tj1klxt5"
 GameSceneAdmin="*uid://b6rxlfkhy1tsh"
+ConfigSettings="*uid://dd78pf2gci7b0"
 
 [display]
 
@@ -137,7 +138,7 @@ ui_cancel={
 )]
 }
 up={
-"deadzone": 0.2,
+"deadzone": 0.8,
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
 "resource_name": "",

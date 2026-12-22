@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://bwslel0p2trhy"]
 
+[ext_resource type="Script" uid="uid://c755qf8cmeakh" path="res://ui/settings_menu/settings_menu.gd" id="1_2adas"]
+[ext_resource type="PackedScene" uid="uid://balkif8xlldj2" path="res://ui/incrementable_value_ui/incrementable_value_ui.tscn" id="2_kvsec"]
 [ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://general/sprite/white_square.png" id="2_p5t8g"]
 
-[node name="SettingsMenu" type="CanvasLayer" unique_id=1672638096]
+[node name="SettingsMenu" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("resume_button", "music_volume_incrementable_value_ui", "sfx_volume_incrementable_value_ui")]
+script = ExtResource("1_2adas")
+resume_button = NodePath("VBox/ResumeButton")
+music_volume_incrementable_value_ui = NodePath("VBox/MusicVolumeHBox/MusicVolumeUI")
+sfx_volume_incrementable_value_ui = NodePath("VBox/SfxVolumeHBox/SfxVolumeUI")
 
 [node name="BackgroundImage" type="TextureRect" parent="." unique_id=101043291]
 self_modulate = Color(1, 1, 1, 0)
@@ -27,30 +33,44 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
-theme_override_constants/separation = 10
+theme_override_constants/separation = 22
 alignment = 2
 
 [node name="ResumeButton" type="Button" parent="VBox" unique_id=1064944007]
 custom_minimum_size = Vector2(400, 80)
 layout_mode = 2
-size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 34
 text = "RESUME"
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=497908361]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -220.0
-offset_top = -60.0
-offset_right = 220.0
-offset_bottom = 60.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+[node name="MusicVolumeHBox" type="HBoxContainer" parent="VBox" unique_id=936870648]
+layout_mode = 2
+theme_override_constants/separation = 63
+alignment = 2
+
+[node name="MusicVolumeLabel" type="Label" parent="VBox/MusicVolumeHBox" unique_id=1637064203]
+layout_mode = 2
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 39
+text = "MUSIC VOLUME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicVolumeUI" parent="VBox/MusicVolumeHBox" unique_id=1244436417 instance=ExtResource("2_kvsec")]
+layout_mode = 2
+
+[node name="SfxVolumeHBox" type="HBoxContainer" parent="VBox" unique_id=657965318]
+layout_mode = 2
+theme_override_constants/separation = 63
+alignment = 2
+
+[node name="SfxVolumeLabel" type="Label" parent="VBox/SfxVolumeHBox" unique_id=138390325]
+layout_mode = 2
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 39
+text = "SFX VOLUME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SfxVolumeUI" parent="VBox/SfxVolumeHBox" unique_id=1016045140 instance=ExtResource("2_kvsec")]
+layout_mode = 2

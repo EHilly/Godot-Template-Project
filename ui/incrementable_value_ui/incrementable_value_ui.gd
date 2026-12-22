@@ -1,6 +1,8 @@
 class_name IncrementableValueUI
 extends MarginContainer
 
+signal value_changed(new_value: int)
+
 @export var left_button: TextureButton
 @export var right_button: TextureButton
 @export var value_label: Label
@@ -34,6 +36,8 @@ func _set_value(new_value: int):
 		
 		left_button.disabled = (actual_new_value == value_min)
 		right_button.disabled = (actual_new_value == value_max)
+		
+		value_changed.emit(actual_new_value)
 
 func _on_left_button_pressed():
 	value -= value_increment

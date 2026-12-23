@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://bwslel0p2trhy"]
 
-[ext_resource type="Script" uid="uid://c755qf8cmeakh" path="res://ui/settings_menu/settings_menu.gd" id="1_2adas"]
-[ext_resource type="AudioStream" uid="uid://dw75bhqaj3dqx" path="res://ui/main_menu/Loop_NeverLettingGo_00.wav" id="2_424ss"]
-[ext_resource type="PackedScene" uid="uid://balkif8xlldj2" path="res://ui/incrementable_value_ui/incrementable_value_ui.tscn" id="2_kvsec"]
-[ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://general/sprite/white_square.png" id="2_p5t8g"]
+[ext_resource type="Script" uid="uid://c755qf8cmeakh" path="res://ui/settings_submenu/settings_submenu.gd" id="1_2njk4"]
+[ext_resource type="AudioStream" uid="uid://dw75bhqaj3dqx" path="res://ui/main_menu/Loop_NeverLettingGo_00.wav" id="2_81thr"]
+[ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://general/sprite/white_square.png" id="3_v5nlb"]
+[ext_resource type="PackedScene" uid="uid://balkif8xlldj2" path="res://ui/incrementable_value_ui/incrementable_value_ui.tscn" id="4_87tuk"]
 
-[node name="SettingsMenu" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("resume_button", "music_volume_incrementable_value_ui", "sfx_volume_incrementable_value_ui")]
-script = ExtResource("1_2adas")
-resume_button = NodePath("VBox/ResumeButton")
+[node name="SettingsSubmenu" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("back_button", "music_volume_incrementable_value_ui", "sfx_volume_incrementable_value_ui")]
+script = ExtResource("1_2njk4")
+back_button = NodePath("VBox/BackButton")
 music_volume_incrementable_value_ui = NodePath("VBox/MusicVolumeHBox/MusicVolumeUI")
 sfx_volume_incrementable_value_ui = NodePath("VBox/SfxVolumeHBox/SfxVolumeUI")
-test_stream = ExtResource("2_424ss")
+test_stream = ExtResource("2_81thr")
 
 [node name="BackgroundImage" type="TextureRect" parent="." unique_id=101043291]
 self_modulate = Color(1, 1, 1, 0)
@@ -19,7 +19,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_p5t8g")
+texture = ExtResource("3_v5nlb")
 
 [node name="VBox" type="VBoxContainer" parent="." unique_id=1674418442]
 anchors_preset = 8
@@ -38,12 +38,12 @@ size_flags_vertical = 8
 theme_override_constants/separation = 22
 alignment = 2
 
-[node name="ResumeButton" type="Button" parent="VBox" unique_id=1064944007]
+[node name="BackButton" type="Button" parent="VBox" unique_id=1064944007]
 custom_minimum_size = Vector2(400, 80)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 34
-text = "RESUME"
+text = "BACK"
 
 [node name="MusicVolumeHBox" type="HBoxContainer" parent="VBox" unique_id=936870648]
 layout_mode = 2
@@ -58,7 +58,7 @@ text = "MUSIC VOLUME"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MusicVolumeUI" parent="VBox/MusicVolumeHBox" unique_id=1244436417 instance=ExtResource("2_kvsec")]
+[node name="MusicVolumeUI" parent="VBox/MusicVolumeHBox" unique_id=1244436417 instance=ExtResource("4_87tuk")]
 layout_mode = 2
 
 [node name="SfxVolumeHBox" type="HBoxContainer" parent="VBox" unique_id=657965318]
@@ -74,5 +74,5 @@ text = "SFX VOLUME"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SfxVolumeUI" parent="VBox/SfxVolumeHBox" unique_id=1016045140 instance=ExtResource("2_kvsec")]
+[node name="SfxVolumeUI" parent="VBox/SfxVolumeHBox" unique_id=1016045140 instance=ExtResource("4_87tuk")]
 layout_mode = 2

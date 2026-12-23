@@ -47,7 +47,7 @@ func _on_right_button_pressed():
 
 func _physics_process(_delta: float) -> void:
 	if (has_focus()):
-		var horizontal_input_sign := int(sign(Input.get_axis("left", "right")))
+		var horizontal_input_sign := int(sign(Input.get_axis("ui_left", "ui_right")))
 		if (horizontal_input_sign != 0):
 			if (horizontal_input_sign != most_recent_horizontal_input_sign):
 				#Player just started pushing in a new direction

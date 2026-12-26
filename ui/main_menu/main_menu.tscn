@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://6b5ltwdwu64w" path="res://ui/main_menu/main_menu.gd" id="1_joh67"]
 [ext_resource type="AudioStream" uid="uid://dw75bhqaj3dqx" path="res://ui/main_menu/Loop_NeverLettingGo_00.wav" id="2_u184e"]
 [ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://general/sprite/white_square.png" id="3_6mijq"]
-[ext_resource type="Theme" uid="uid://ba624b86ssus5" path="res://ui/master_theme.tres" id="4_w2r0d"]
+[ext_resource type="Theme" uid="uid://ba624b86ssus5" path="res://ui/_master_theme/master_theme.tres" id="4_w2r0d"]
 [ext_resource type="PackedScene" uid="uid://bhgdiqhkva4rt" path="res://ui/main_menu/credits_submenu.tscn" id="5_4e78x"]
+[ext_resource type="Script" uid="uid://c755qf8cmeakh" path="res://ui/settings_submenu/settings_submenu.gd" id="6_6mijq"]
 [ext_resource type="PackedScene" uid="uid://bwslel0p2trhy" path="res://ui/settings_submenu/settings_submenu.tscn" id="6_joh67"]
+[ext_resource type="Script" uid="uid://bxutttvgrbrgu" path="res://ui/main_menu/submenu.gd" id="8_w2r0d"]
 
 [node name="MainMenu" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("play_button", "settings_button", "credits_button", "quit_button", "settings_submenu", "credits_submenu")]
 script = ExtResource("1_joh67")
@@ -86,8 +88,14 @@ size_flags_vertical = 4
 theme_override_font_sizes/font_size = 34
 text = "QUIT"
 
-[node name="SettingsSubmenu" parent="." unique_id=288300141 instance=ExtResource("6_joh67")]
+[node name="SettingsSubmenu" type="CanvasLayer" parent="." unique_id=288300141 node_paths=PackedStringArray("back_button", "music_volume_incrementable_value_ui", "sfx_volume_incrementable_value_ui") instance=ExtResource("6_joh67")]
 visible = false
+script = ExtResource("6_6mijq")
+back_button = NodePath("VBox/BackButton")
+music_volume_incrementable_value_ui = NodePath("VBox/MusicVolumeHBox/MusicVolumeUI")
+sfx_volume_incrementable_value_ui = NodePath("VBox/SfxVolumeHBox/SfxVolumeUI")
+test_stream = ExtResource("2_u184e")
 
-[node name="CreditsSubmenu" parent="." unique_id=1782850706 instance=ExtResource("5_4e78x")]
+[node name="CreditsSubmenu" type="CanvasLayer" parent="." unique_id=1782850706 instance=ExtResource("5_4e78x")]
 visible = false
+script = ExtResource("8_w2r0d")

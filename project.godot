@@ -42,6 +42,7 @@ enabled=PackedStringArray("res://addons/auto_node_reference/plugin.cfg", "res://
 [gui]
 
 theme/default_font_multichannel_signed_distance_field=true
+theme/custom="uid://ba624b86ssus5"
 
 [input]
 

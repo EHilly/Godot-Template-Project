@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bxutttvgrbrgu" path="res://ui/main_menu/submenu.gd" id="1_ak046"]
 [ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://general/sprite/white_square.png" id="2_tkvcd"]
-[ext_resource type="Theme" uid="uid://ba624b86ssus5" path="res://ui/master_theme.tres" id="3_0esc0"]
+[ext_resource type="Theme" uid="uid://ba624b86ssus5" path="res://ui/_master_theme/master_theme.tres" id="3_0esc0"]
 
 [node name="CreditsSubmenu" type="CanvasLayer" unique_id=1672638096]
 script = ExtResource("1_ak046")

@@ -20,6 +20,7 @@ atlas = ExtResource("1_hopu7")
 region = Rect2(1248, 40, 32, 48)
 
 [node name="IncrementableValueUI" type="MarginContainer" unique_id=1244436417 node_paths=PackedStringArray("left_button", "right_button", "value_label")]
+anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5

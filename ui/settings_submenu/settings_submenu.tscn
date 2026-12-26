@@ -4,6 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://dw75bhqaj3dqx" path="res://ui/main_menu/Loop_NeverLettingGo_00.wav" id="2_81thr"]
 [ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://general/sprite/white_square.png" id="3_v5nlb"]
 [ext_resource type="PackedScene" uid="uid://balkif8xlldj2" path="res://ui/incrementable_value_ui/incrementable_value_ui.tscn" id="4_87tuk"]
+[ext_resource type="Script" uid="uid://cwyumgag7gtb2" path="res://ui/incrementable_value_ui/incrementable_value_ui.gd" id="5_81thr"]
 
 [node name="SettingsSubmenu" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("back_button", "music_volume_incrementable_value_ui", "sfx_volume_incrementable_value_ui")]
 script = ExtResource("1_2njk4")
@@ -58,8 +59,15 @@ text = "MUSIC VOLUME"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MusicVolumeUI" parent="VBox/MusicVolumeHBox" unique_id=1244436417 instance=ExtResource("4_87tuk")]
+[node name="MusicVolumeUI" type="MarginContainer" parent="VBox/MusicVolumeHBox" unique_id=1244436417 node_paths=PackedStringArray("left_button", "right_button", "value_label") instance=ExtResource("4_87tuk")]
 layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_mode = 2
+script = ExtResource("5_81thr")
+left_button = NodePath("HBoxContainer/LeftButton")
+right_button = NodePath("HBoxContainer/RightButton")
+value_label = NodePath("HBoxContainer/ValueLabel")
 
 [node name="SfxVolumeHBox" type="HBoxContainer" parent="VBox" unique_id=657965318]
 layout_mode = 2
@@ -74,5 +82,12 @@ text = "SFX VOLUME"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SfxVolumeUI" parent="VBox/SfxVolumeHBox" unique_id=1016045140 instance=ExtResource("4_87tuk")]
+[node name="SfxVolumeUI" type="MarginContainer" parent="VBox/SfxVolumeHBox" unique_id=1016045140 node_paths=PackedStringArray("left_button", "right_button", "value_label") instance=ExtResource("4_87tuk")]
 layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_mode = 2
+script = ExtResource("5_81thr")
+left_button = NodePath("HBoxContainer/LeftButton")
+right_button = NodePath("HBoxContainer/RightButton")
+value_label = NodePath("HBoxContainer/ValueLabel")

@@ -1,0 +1,25 @@
+[gd_resource type="Theme" format=3 uid="uid://ba624b86ssus5"]
+
+[ext_resource type="Texture2D" uid="uid://bijbx7tgwfrsg" path="res://ui/_master_theme/button/button_square_depth_gloss.png" id="1_ww2mu"]
+[ext_resource type="Texture2D" uid="uid://cet6eoirdxqjm" path="res://ui/_master_theme/button/button_square_gloss.png" id="2_dsmnb"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7va0l"]
+texture = ExtResource("1_ww2mu")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_joh67"]
+texture = ExtResource("2_dsmnb")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[resource]
+Button/colors/font_color = Color(0.18000466, 0.18000504, 0.18000469, 1)
+Button/colors/font_focus_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+Button/colors/font_pressed_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+Button/styles/normal = SubResource("StyleBoxTexture_7va0l")
+Button/styles/pressed = SubResource("StyleBoxTexture_joh67")

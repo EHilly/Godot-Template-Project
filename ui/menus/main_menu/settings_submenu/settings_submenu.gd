@@ -9,6 +9,8 @@ extends Submenu
 
 
 func _ready() -> void:
+	super()
+	
 	sfx_volume_incrementable_value_ui.value = int(ConfigSettings.sfx_volume_proportion.value * 100)
 	music_volume_incrementable_value_ui.value = int(ConfigSettings.music_volume_proportion.value * 100)
 	
@@ -16,14 +18,6 @@ func _ready() -> void:
 	music_volume_incrementable_value_ui.value_changed.connect(_on_music_volume_changed_in_ui)
 
 	back_button.pressed.connect(_on_back_button_pressed)
-	visibility_changed.connect(_on_visibility_changed)
-	
-	if (visible):
-		back_button.grab_focus()
-	
-func _on_visibility_changed():
-	if (visible):
-		back_button.grab_focus()
 
 func _on_back_button_pressed():
 	visible = false

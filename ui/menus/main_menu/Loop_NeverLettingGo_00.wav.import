@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dw75bhqaj3dqx"
-path="res://.godot/imported/Loop_NeverLettingGo_00.wav-a68ceea4e043ee5ff254fb16ff22f618.sample"
+path="res://.godot/imported/Loop_NeverLettingGo_00.wav-89fa30f622484f372ebfd9981dbd507d.sample"
 
 [deps]
 
-source_file="res://ui/main_menu/Loop_NeverLettingGo_00.wav"
-dest_files=["res://.godot/imported/Loop_NeverLettingGo_00.wav-a68ceea4e043ee5ff254fb16ff22f618.sample"]
+source_file="res://ui/menus/main_menu/Loop_NeverLettingGo_00.wav"
+dest_files=["res://.godot/imported/Loop_NeverLettingGo_00.wav-89fa30f622484f372ebfd9981dbd507d.sample"]
 
 [params]
 

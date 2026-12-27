@@ -1,5 +1,5 @@
 class_name MainMenu
-extends CanvasLayer
+extends Menu
 
 @export var play_button:Button
 @export var settings_button:Button
@@ -14,6 +14,8 @@ extends CanvasLayer
 var scene_to_load_when_play_button_is_pressed:PackedScene = preload("uid://du6nmhclrgepo")
 
 func _ready() -> void:
+	super()
+	
 	play_button.pressed.connect(_on_play_button_was_pressed)
 	settings_button.pressed.connect(_on_settings_button_was_pressed)
 	credits_button.pressed.connect(_on_credits_button_was_pressed)
@@ -21,10 +23,7 @@ func _ready() -> void:
 	settings_submenu.visibility_changed.connect(_on_settings_submenu_visibility_changed)
 	credits_submenu.visibility_changed.connect(_on_credits_submenu_visibility_changed)
 	
-	play_button.grab_focus.call_deferred()
-	
 	AudioAdmin.music_player_manager.play_music(main_menu_music_stream, 0)
-
 
 func _on_play_button_was_pressed():
 	Transitions.animate_diamond_wipe(Color.TRANSPARENT, Color.BLACK, 0.5)

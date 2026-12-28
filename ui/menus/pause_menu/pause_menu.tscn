@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://c7mdrv44s2e7"]
+
+[ext_resource type="Script" uid="uid://0b3xhb6xmspu" path="res://ui/menus/pause_menu/pause_menu.gd" id="1_bom27"]
+[ext_resource type="Script" uid="uid://dl1nof4qajn0a" path="res://ui/menus/hover_listener.gd" id="3_cbq6n"]
+[ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://general/sprite/white_square.png" id="4_7itwg"]
+[ext_resource type="Script" uid="uid://oo3enmfd2dji" path="res://ui/menus/animate_on_focus_component.gd" id="5_bfx05"]
+[ext_resource type="PackedScene" uid="uid://bwslel0p2trhy" path="res://ui/menus/settings_submenu/settings_submenu.tscn" id="5_yio2i"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("resume_button", "settings_button", "quit_button", "settings_submenu", "initial_control_to_focus_for_keyboard_or_controller_navigation")]
+script = ExtResource("1_bom27")
+resume_button = NodePath("PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/ResumeButton")
+settings_button = NodePath("PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/SettingsButton")
+quit_button = NodePath("PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/QuitButton")
+settings_submenu = NodePath("SettingsSubmenu")
+initial_control_to_focus_for_keyboard_or_controller_navigation = NodePath("PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/ResumeButton")
+
+[node name="HoverListener" type="Node" parent="." unique_id=2125422715 node_paths=PackedStringArray("tracked_controls")]
+script = ExtResource("3_cbq6n")
+tracked_controls = [NodePath("../PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/ResumeButton"), NodePath("../PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/SettingsButton"), NodePath("../PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/QuitButton")]
+metadata/_custom_type_script = "uid://dl1nof4qajn0a"
+
+[node name="BackgroundImage" type="TextureRect" parent="." unique_id=101043291]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_7itwg")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=305280464]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1605233377]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBox" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1674418442]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 22
+alignment = 2
+
+[node name="PausedLabel" type="Label" parent="PanelContainer/MarginContainer/VBox" unique_id=1767609213]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line" type="ColorRect" parent="PanelContainer/MarginContainer/VBox" unique_id=1460646127]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBox" unique_id=1433802078]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBox/MarginContainer" unique_id=1083304350]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="ResumeButton" type="Button" parent="PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer" unique_id=1064944007]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 34
+text = "RESUME"
+
+[node name="AnimateOnFocusComponent" type="Node" parent="PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/ResumeButton" unique_id=163649117 node_paths=PackedStringArray("target_control")]
+script = ExtResource("5_bfx05")
+target_control = NodePath("..")
+metadata/_custom_type_script = "uid://oo3enmfd2dji"
+
+[node name="SettingsButton" type="Button" parent="PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer" unique_id=1099072159]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 34
+text = "SETTINGS"
+
+[node name="AnimateOnFocusComponent" type="Node" parent="PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/SettingsButton" unique_id=37856039 node_paths=PackedStringArray("target_control")]
+script = ExtResource("5_bfx05")
+target_control = NodePath("..")
+metadata/_custom_type_script = "uid://oo3enmfd2dji"
+
+[node name="QuitButton" type="Button" parent="PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer" unique_id=500912999]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 34
+text = "QUIT"
+
+[node name="AnimateOnFocusComponent" type="Node" parent="PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/QuitButton" unique_id=1471824596 node_paths=PackedStringArray("target_control")]
+script = ExtResource("5_bfx05")
+target_control = NodePath("..")
+metadata/_custom_type_script = "uid://oo3enmfd2dji"
+
+[node name="SettingsSubmenu" parent="." unique_id=132346180 instance=ExtResource("5_yio2i")]
+visible = false

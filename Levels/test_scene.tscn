@@ -5,10 +5,20 @@
 [ext_resource type="AudioStream" uid="uid://ce2vcfwkb6xyr" path="res://general/sfx/short_beep.wav" id="3_ah1fx"]
 [ext_resource type="AudioStream" uid="uid://b58omhlwxlw0c" path="res://general/sfx/click.wav" id="4_vrunm"]
 [ext_resource type="AudioStream" uid="uid://cdhk6llypaqfc" path="res://general/music/Loop_Fighting_Evil_Mummies_04.wav" id="5_f3iph"]
+[ext_resource type="Texture2D" uid="uid://dw7618at1c3m4" path="res://ui/incrementable_value_ui/flairs_sheet_double.png" id="6_a47p7"]
 
-[node name="TestScene" type="Node2D" unique_id=246965807]
+[node name="TestScene" type="Node2D" unique_id=246965807 node_paths=PackedStringArray("sprite")]
 script = ExtResource("1_ohqux")
 error_sound_effect = ExtResource("2_a47p7")
 short_beep_sound_effect = ExtResource("3_ah1fx")
 click_sound_effect = ExtResource("4_vrunm")
 music_stream = ExtResource("5_f3iph")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=705490875]
+texture_filter = 1
+position = Vector2(300, 300)
+scale = Vector2(4, 4)
+texture = ExtResource("6_a47p7")
+region_enabled = true
+region_rect = Rect2(1024, 512, 128, 128)

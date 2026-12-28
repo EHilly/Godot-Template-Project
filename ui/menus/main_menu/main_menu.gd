@@ -12,7 +12,6 @@ extends Menu
 @export var music_stream: AudioStream
 @export var music_volume_db: float = -15
 
-var scene_to_load_when_play_button_is_pressed:PackedScene = preload("uid://du6nmhclrgepo")
 
 func _ready() -> void:
 	super()

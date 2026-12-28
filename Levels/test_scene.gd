@@ -8,9 +8,14 @@ extends Node2D
 @export var music_stream: AudioStream
 @export var music_volume_db: float = -15
 
+@export var sprite: Sprite2D
+
 func _ready() -> void:
 	AudioAdmin.music_player_manager.play_music(music_stream, music_volume_db)
 	
+	var sprite_rotation_tween = create_tween()
+	sprite_rotation_tween.set_loops()
+	sprite_rotation_tween.tween_property(sprite, "global_rotation", 2*PI, 2).as_relative()
 
 func _input(event: InputEvent) -> void:
 	if (event.is_action_pressed("up")):

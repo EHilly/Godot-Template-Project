@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://bwslel0p2trhy"]
+
+[ext_resource type="Script" uid="uid://c755qf8cmeakh" path="res://ui/menus/settings_submenu/settings_submenu.gd" id="1_45664"]
+[ext_resource type="AudioStream" uid="uid://dw75bhqaj3dqx" path="res://ui/menus/main_menu/Loop_NeverLettingGo_00.wav" id="2_q4pva"]
+[ext_resource type="Script" uid="uid://dl1nof4qajn0a" path="res://ui/menus/hover_listener.gd" id="3_e7d0t"]
+[ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://general/sprite/white_square.png" id="4_l4hcs"]
+[ext_resource type="Script" uid="uid://oo3enmfd2dji" path="res://ui/menus/animate_on_focus_component.gd" id="5_y85k4"]
+[ext_resource type="PackedScene" uid="uid://balkif8xlldj2" path="res://ui/incrementable_value_ui/incrementable_value_ui.tscn" id="6_m8xun"]
+[ext_resource type="Theme" uid="uid://ba624b86ssus5" path="res://ui/_master_theme/master_theme.tres" id="7_be0l5"]
+[ext_resource type="Script" uid="uid://cwyumgag7gtb2" path="res://ui/incrementable_value_ui/incrementable_value_ui.gd" id="8_t4fh3"]
+
+[node name="SettingsSubmenu" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("back_button", "music_volume_incrementable_value_ui", "sfx_volume_incrementable_value_ui", "initial_control_to_focus_for_keyboard_or_controller_navigation")]
+script = ExtResource("1_45664")
+back_button = NodePath("PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/BackButton")
+music_volume_incrementable_value_ui = NodePath("PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/MusicVolumeHBox/MusicVolumeUI")
+sfx_volume_incrementable_value_ui = NodePath("PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/SfxVolumeHBox/SfxVolumeUI")
+test_stream = ExtResource("2_q4pva")
+initial_control_to_focus_for_keyboard_or_controller_navigation = NodePath("PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/BackButton")
+
+[node name="HoverListener" type="Node" parent="." unique_id=2125422715 node_paths=PackedStringArray("tracked_controls")]
+script = ExtResource("3_e7d0t")
+tracked_controls = [NodePath("../PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/BackButton"), NodePath("../PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/MusicVolumeHBox/MusicVolumeUI"), NodePath("../PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/SfxVolumeHBox/SfxVolumeUI")]
+metadata/_custom_type_script = "uid://dl1nof4qajn0a"
+
+[node name="BackgroundImage" type="TextureRect" parent="." unique_id=101043291]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_l4hcs")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1860420763]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=456243008]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBox" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1674418442]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 22
+alignment = 2
+
+[node name="SettingsLabel" type="Label" parent="PanelContainer/MarginContainer/VBox" unique_id=1324334282]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line" type="ColorRect" parent="PanelContainer/MarginContainer/VBox" unique_id=384968069]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBox" unique_id=2146713731]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBox/MarginContainer" unique_id=1302067719]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="BackButton" type="Button" parent="PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer" unique_id=1064944007]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 34
+text = "BACK"
+
+[node name="AnimateOnFocusComponent" type="Node" parent="PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/BackButton" unique_id=163649117 node_paths=PackedStringArray("target_control")]
+script = ExtResource("5_y85k4")
+target_control = NodePath("..")
+metadata/_custom_type_script = "uid://oo3enmfd2dji"
+
+[node name="MusicVolumeHBox" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer" unique_id=936870648]
+layout_mode = 2
+theme_override_constants/separation = 63
+alignment = 2
+
+[node name="MusicVolumeLabel" type="Label" parent="PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/MusicVolumeHBox" unique_id=1637064203]
+layout_mode = 2
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 39
+text = "MUSIC VOLUME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicVolumeUI" type="MarginContainer" parent="PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/MusicVolumeHBox" unique_id=1244436417 node_paths=PackedStringArray("left_button", "right_button", "value_label") instance=ExtResource("6_m8xun")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_mode = 2
+theme = ExtResource("7_be0l5")
+script = ExtResource("8_t4fh3")
+left_button = NodePath("HBoxContainer/LeftButton")
+right_button = NodePath("HBoxContainer/RightButton")
+value_label = NodePath("HBoxContainer/ValueLabel")
+
+[node name="SfxVolumeHBox" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer" unique_id=657965318]
+layout_mode = 2
+theme_override_constants/separation = 63
+alignment = 2
+
+[node name="SfxVolumeLabel" type="Label" parent="PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/SfxVolumeHBox" unique_id=138390325]
+layout_mode = 2
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 39
+text = "SFX VOLUME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SfxVolumeUI" type="MarginContainer" parent="PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/SfxVolumeHBox" unique_id=1016045140 node_paths=PackedStringArray("left_button", "right_button", "value_label") instance=ExtResource("6_m8xun")]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_mode = 2
+theme = ExtResource("7_be0l5")
+script = ExtResource("8_t4fh3")
+left_button = NodePath("HBoxContainer/LeftButton")
+right_button = NodePath("HBoxContainer/RightButton")
+value_label = NodePath("HBoxContainer/ValueLabel")

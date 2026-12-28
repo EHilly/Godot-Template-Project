@@ -6,9 +6,12 @@
 [ext_resource type="Theme" uid="uid://ba624b86ssus5" path="res://ui/_master_theme/master_theme.tres" id="4_tn877"]
 [ext_resource type="PackedScene" uid="uid://bwslel0p2trhy" path="res://ui/menus/main_menu/settings_submenu/settings_submenu.tscn" id="5_30wi2"]
 [ext_resource type="Script" uid="uid://dl1nof4qajn0a" path="res://ui/menus/hover_listener.gd" id="5_m57jf"]
+[ext_resource type="Script" uid="uid://oo3enmfd2dji" path="res://ui/menus/animate_on_focus_component.gd" id="7_0rrps"]
 [ext_resource type="PackedScene" uid="uid://bhgdiqhkva4rt" path="res://ui/menus/main_menu/credits_submenu.tscn" id="7_r2gs1"]
+[ext_resource type="Script" uid="uid://c755qf8cmeakh" path="res://ui/menus/main_menu/settings_submenu/settings_submenu.gd" id="8_gpubi"]
+[ext_resource type="Script" uid="uid://bxutttvgrbrgu" path="res://ui/menus/submenu.gd" id="10_tn877"]
 
-[node name="MainMenu" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("play_button", "settings_button", "credits_button", "quit_button", "settings_submenu", "credits_submenu", "control_to_focus_upon_switching_to_keyboard_or_controller_navigation")]
+[node name="MainMenu" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("play_button", "settings_button", "credits_button", "quit_button", "settings_submenu", "credits_submenu", "initial_control_to_focus_for_keyboard_or_controller_navigation")]
 script = ExtResource("1_uni0y")
 play_button = NodePath("ButtonsAndTitleVBox/PlayButton")
 settings_button = NodePath("ButtonsAndTitleVBox/SettingsButton")
@@ -17,7 +20,7 @@ quit_button = NodePath("ButtonsAndTitleVBox/QuitButton")
 settings_submenu = NodePath("SettingsSubmenu")
 credits_submenu = NodePath("CreditsSubmenu")
 main_menu_music_stream = ExtResource("2_0rrps")
-control_to_focus_upon_switching_to_keyboard_or_controller_navigation = NodePath("ButtonsAndTitleVBox/PlayButton")
+initial_control_to_focus_for_keyboard_or_controller_navigation = NodePath("ButtonsAndTitleVBox/PlayButton")
 
 [node name="HoverListener" type="Node" parent="." unique_id=792271304 node_paths=PackedStringArray("tracked_controls")]
 script = ExtResource("5_m57jf")
@@ -68,6 +71,11 @@ size_flags_vertical = 4
 theme_override_font_sizes/font_size = 34
 text = "PLAY"
 
+[node name="AnimateOnFocusComponent" type="Node" parent="ButtonsAndTitleVBox/PlayButton" unique_id=1992939168 node_paths=PackedStringArray("target_control")]
+script = ExtResource("7_0rrps")
+target_control = NodePath("..")
+metadata/_custom_type_script = "uid://oo3enmfd2dji"
+
 [node name="SettingsButton" type="Button" parent="ButtonsAndTitleVBox" unique_id=1576936050]
 custom_minimum_size = Vector2(400, 80)
 layout_mode = 2
@@ -75,6 +83,11 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 34
 text = "SETTINGS"
+
+[node name="AnimateOnFocusComponent" type="Node" parent="ButtonsAndTitleVBox/SettingsButton" unique_id=1437086308 node_paths=PackedStringArray("target_control")]
+script = ExtResource("7_0rrps")
+target_control = NodePath("..")
+metadata/_custom_type_script = "uid://oo3enmfd2dji"
 
 [node name="CreditsButton" type="Button" parent="ButtonsAndTitleVBox" unique_id=1688179471]
 custom_minimum_size = Vector2(400, 80)
@@ -84,6 +97,11 @@ size_flags_vertical = 4
 theme_override_font_sizes/font_size = 34
 text = "CREDITS"
 
+[node name="AnimateOnFocusComponent" type="Node" parent="ButtonsAndTitleVBox/CreditsButton" unique_id=578096180 node_paths=PackedStringArray("target_control")]
+script = ExtResource("7_0rrps")
+target_control = NodePath("..")
+metadata/_custom_type_script = "uid://oo3enmfd2dji"
+
 [node name="QuitButton" type="Button" parent="ButtonsAndTitleVBox" unique_id=2089537428]
 custom_minimum_size = Vector2(400, 80)
 layout_mode = 2
@@ -92,8 +110,21 @@ size_flags_vertical = 4
 theme_override_font_sizes/font_size = 34
 text = "QUIT"
 
-[node name="SettingsSubmenu" parent="." unique_id=288300141 instance=ExtResource("5_30wi2")]
-visible = false
+[node name="AnimateOnFocusComponent" type="Node" parent="ButtonsAndTitleVBox/QuitButton" unique_id=281639393 node_paths=PackedStringArray("target_control")]
+script = ExtResource("7_0rrps")
+target_control = NodePath("..")
+metadata/_custom_type_script = "uid://oo3enmfd2dji"
 
-[node name="CreditsSubmenu" parent="." unique_id=1782850706 instance=ExtResource("7_r2gs1")]
+[node name="SettingsSubmenu" type="CanvasLayer" parent="." unique_id=288300141 node_paths=PackedStringArray("back_button", "music_volume_incrementable_value_ui", "sfx_volume_incrementable_value_ui", "initial_control_to_focus_for_keyboard_or_controller_navigation") instance=ExtResource("5_30wi2")]
 visible = false
+script = ExtResource("8_gpubi")
+back_button = NodePath("VBox/BackButton")
+music_volume_incrementable_value_ui = NodePath("VBox/MusicVolumeHBox/MusicVolumeUI")
+sfx_volume_incrementable_value_ui = NodePath("VBox/SfxVolumeHBox/SfxVolumeUI")
+test_stream = ExtResource("2_0rrps")
+initial_control_to_focus_for_keyboard_or_controller_navigation = NodePath("VBox/BackButton")
+
+[node name="CreditsSubmenu" type="CanvasLayer" parent="." unique_id=1782850706 node_paths=PackedStringArray("initial_control_to_focus_for_keyboard_or_controller_navigation") instance=ExtResource("7_r2gs1")]
+visible = false
+script = ExtResource("10_tn877")
+initial_control_to_focus_for_keyboard_or_controller_navigation = NodePath("BackgroundImage/VBoxContainer/PanelContainer/MarginContainer")

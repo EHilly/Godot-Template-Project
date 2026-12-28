@@ -4,9 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://general/sprite/white_square.png" id="2_11h7q"]
 [ext_resource type="Theme" uid="uid://ba624b86ssus5" path="res://ui/_master_theme/master_theme.tres" id="3_tn2oj"]
 
-[node name="CreditsSubmenu" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("control_to_focus_upon_switching_to_keyboard_or_controller_navigation")]
+[node name="CreditsSubmenu" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("initial_control_to_focus_for_keyboard_or_controller_navigation")]
 script = ExtResource("1_l802w")
-control_to_focus_upon_switching_to_keyboard_or_controller_navigation = NodePath("BackgroundImage/VBoxContainer/PanelContainer/MarginContainer")
+initial_control_to_focus_for_keyboard_or_controller_navigation = NodePath("BackgroundImage/VBoxContainer/PanelContainer/MarginContainer")
 
 [node name="BackgroundImage" type="TextureRect" parent="." unique_id=101043291]
 anchors_preset = 15
@@ -56,23 +56,22 @@ layout_mode = 2
 theme = ExtResource("3_tn2oj")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 22
-text = "=== Music ===
-Loop_Fighting_Evil_Mummies_04.wav by LittleRobotSoundFactory -- https://freesound.org/s/320965/ -- License: Attribution 4.0
-Loop_NeverLettingGo_00.wav by LittleRobotSoundFactory -- https://freesound.org/s/323916/ -- License: Attribution 4.0
+text = "Emmet Hilly
+
+======= ADDITIONAL ASSETS =======
+
+=== Images ===
+kenney.nl
+
+=== Music ===
+LittleRobotSoundFactory
 
 === Sound effects ===
-click.wav - Click_1.wav by JonnyRuss01 -- https://freesound.org/s/478197/ -- License: Creative Commons 0
-error_buzz.wav - UI_Cancel by unfa -- https://freesound.org/s/565133/ -- License: Creative Commons 0
-explosion.wav - 8-Bit Explosion 1_4 by Joao_Janz -- https://freesound.org/s/478271/ -- License: Creative Commons 0
-short_beep.wav - tone beep.wav by Mossy4 -- https://freesound.org/s/263133/ -- License: Attribution 4.0
-woosh.wav - swosh-22.flac by qubodup -- https://freesound.org/s/60009/ -- License: Creative Commons 0
+JonnyRuss01, complex_waveform, unfa, Joao_Janz, Mossy4, qubodup
 
 === Plugins and scripts ===
-\"autosize_label\" by jynus
-Some code adapted from \"auto_class_name\" by zwickarr
-Set implementation by NoodleSushi
+jynus, zwickarr, NoodleSushi
 
 === Shaders ===
-diamond wipe - https://godotshaders.com/shader/diamond-based-screen-transition/"
+mackatap"
 horizontal_alignment = 1
-autowrap_mode = 3

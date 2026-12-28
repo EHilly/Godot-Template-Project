@@ -6,10 +6,6 @@ var _current_hovered_over_control: Control:
 	set(new_hovered_over_control):
 		if (_current_hovered_over_control != new_hovered_over_control):
 			_current_hovered_over_control = new_hovered_over_control
-			if (new_hovered_over_control == null):
-				print("New hovered over control: null")
-			else:
-				print("New hovered over control: %s" % new_hovered_over_control.name)
 
 func _ready() -> void:
 	for control in tracked_controls:

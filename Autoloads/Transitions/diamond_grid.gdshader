@@ -14,7 +14,6 @@ void fragment() {
 	float xDistance = abs(xFraction - 0.5);
 	float yDistance = abs(yFraction - 0.5);
 	if (xDistance + yDistance + UV.x + UV.y > progress * 4.0) {
-		//discard;
 		COLOR = start_color;
 	} else {
 		COLOR = end_color;

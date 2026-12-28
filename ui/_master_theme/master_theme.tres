@@ -1,7 +1,17 @@
 [gd_resource type="Theme" format=3 uid="uid://ba624b86ssus5"]
 
 [ext_resource type="StyleBox" uid="uid://cwgk2jl5ont16" path="res://ui/_master_theme/button/button_normal_stylebox.tres" id="1_dsmnb"]
+[ext_resource type="AudioStream" uid="uid://b58omhlwxlw0c" path="res://general/sfx/click.wav" id="1_jml4e"]
 [ext_resource type="Texture2D" uid="uid://cet6eoirdxqjm" path="res://ui/_master_theme/button/button_square_gloss.png" id="2_dsmnb"]
+[ext_resource type="AudioStream" uid="uid://cj60eouonpj1d" path="res://general/sfx/click_heavy.wav" id="2_ifql1"]
+[ext_resource type="AudioStream" uid="uid://de12nvnyte75v" path="res://general/sfx/error_buzz.wav" id="3_45smd"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_l802w"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("1_jml4e")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m57jf"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_joh67"]
 texture = ExtResource("2_dsmnb")
@@ -16,6 +26,14 @@ Button/colors/font_focus_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
 Button/colors/font_hover_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
 Button/colors/font_hover_pressed_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
 Button/colors/font_pressed_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+Button/colors/test_color = Color(0, 1, 0, 1)
+Button/sounds/focus_sound = SubResource("AudioStreamRandomizer_l802w")
+Button/sounds/pressed_sound = ExtResource("2_ifql1")
+Button/sounds/test_sound = ExtResource("3_45smd")
+Button/styles/focus = SubResource("StyleBoxEmpty_m57jf")
 Button/styles/hover = ExtResource("1_dsmnb")
 Button/styles/normal = ExtResource("1_dsmnb")
 Button/styles/pressed = SubResource("StyleBoxTexture_joh67")
+IncrementableValueUI/colors/test_color = Color(0, 0, 1, 1)
+IncrementableValueUI/sounds/focus_sound = ExtResource("1_jml4e")
+IncrementableValueUI/sounds/value_change_sound = ExtResource("1_jml4e")

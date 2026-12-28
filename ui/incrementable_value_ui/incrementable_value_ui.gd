@@ -27,6 +27,13 @@ func _ready() -> void:
 	value = initial_value
 	left_button.pressed.connect(_on_left_button_pressed)
 	right_button.pressed.connect(_on_right_button_pressed)
+	
+	focus_entered.connect(_on_focus_entered)
+
+func _on_focus_entered():
+	var focus_sound_stream := get_theme_sound("focus_sound", get_script().get_global_name())
+	if (focus_sound_stream != null):
+		AudioAdmin.sfx_player_manager.play_sound_effect(focus_sound_stream)
 
 func _set_value(new_value: int):
 	var actual_new_value = clampi(new_value, value_min, value_max)
@@ -37,6 +44,7 @@ func _set_value(new_value: int):
 		left_button.disabled = (actual_new_value == value_min)
 		right_button.disabled = (actual_new_value == value_max)
 		
+		_play_value_change_sound()
 		value_changed.emit(actual_new_value)
 
 func _on_left_button_pressed():
@@ -45,6 +53,11 @@ func _on_left_button_pressed():
 func _on_right_button_pressed():
 	value += value_increment
 
+func _play_value_change_sound():	
+	var value_change_sound_stream := get_theme_sound("value_change_sound", get_script().get_global_name())
+	if (value_change_sound_stream != null):
+		AudioAdmin.sfx_player_manager.play_sound_effect(value_change_sound_stream)
+	
 func _physics_process(_delta: float) -> void:
 	if (has_focus()):
 		var horizontal_input_sign := int(sign(Input.get_axis("ui_left", "ui_right")))

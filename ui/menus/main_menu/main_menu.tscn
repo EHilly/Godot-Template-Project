@@ -8,8 +8,6 @@
 [ext_resource type="Script" uid="uid://dl1nof4qajn0a" path="res://ui/menus/hover_listener.gd" id="5_m57jf"]
 [ext_resource type="Script" uid="uid://oo3enmfd2dji" path="res://ui/menus/animate_on_focus_component.gd" id="7_0rrps"]
 [ext_resource type="PackedScene" uid="uid://bhgdiqhkva4rt" path="res://ui/menus/main_menu/credits_submenu.tscn" id="7_r2gs1"]
-[ext_resource type="Script" uid="uid://c755qf8cmeakh" path="res://ui/menus/main_menu/settings_submenu/settings_submenu.gd" id="8_gpubi"]
-[ext_resource type="Script" uid="uid://bxutttvgrbrgu" path="res://ui/menus/submenu.gd" id="10_tn877"]
 
 [node name="MainMenu" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("play_button", "settings_button", "credits_button", "quit_button", "settings_submenu", "credits_submenu", "initial_control_to_focus_for_keyboard_or_controller_navigation")]
 script = ExtResource("1_uni0y")
@@ -19,7 +17,7 @@ credits_button = NodePath("ButtonsAndTitleVBox/CreditsButton")
 quit_button = NodePath("ButtonsAndTitleVBox/QuitButton")
 settings_submenu = NodePath("SettingsSubmenu")
 credits_submenu = NodePath("CreditsSubmenu")
-main_menu_music_stream = ExtResource("2_0rrps")
+music_stream = ExtResource("2_0rrps")
 initial_control_to_focus_for_keyboard_or_controller_navigation = NodePath("ButtonsAndTitleVBox/PlayButton")
 
 [node name="HoverListener" type="Node" parent="." unique_id=792271304 node_paths=PackedStringArray("tracked_controls")]
@@ -115,16 +113,8 @@ script = ExtResource("7_0rrps")
 target_control = NodePath("..")
 metadata/_custom_type_script = "uid://oo3enmfd2dji"
 
-[node name="SettingsSubmenu" type="CanvasLayer" parent="." unique_id=288300141 node_paths=PackedStringArray("back_button", "music_volume_incrementable_value_ui", "sfx_volume_incrementable_value_ui", "initial_control_to_focus_for_keyboard_or_controller_navigation") instance=ExtResource("5_30wi2")]
+[node name="SettingsSubmenu" parent="." unique_id=288300141 instance=ExtResource("5_30wi2")]
 visible = false
-script = ExtResource("8_gpubi")
-back_button = NodePath("VBox/BackButton")
-music_volume_incrementable_value_ui = NodePath("VBox/MusicVolumeHBox/MusicVolumeUI")
-sfx_volume_incrementable_value_ui = NodePath("VBox/SfxVolumeHBox/SfxVolumeUI")
-test_stream = ExtResource("2_0rrps")
-initial_control_to_focus_for_keyboard_or_controller_navigation = NodePath("VBox/BackButton")
 
-[node name="CreditsSubmenu" type="CanvasLayer" parent="." unique_id=1782850706 node_paths=PackedStringArray("initial_control_to_focus_for_keyboard_or_controller_navigation") instance=ExtResource("7_r2gs1")]
+[node name="CreditsSubmenu" parent="." unique_id=1782850706 instance=ExtResource("7_r2gs1")]
 visible = false
-script = ExtResource("10_tn877")
-initial_control_to_focus_for_keyboard_or_controller_navigation = NodePath("BackgroundImage/VBoxContainer/PanelContainer/MarginContainer")

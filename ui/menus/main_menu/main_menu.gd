@@ -9,7 +9,8 @@ extends Menu
 @export var settings_submenu: SettingsSubmenu
 @export var credits_submenu: Submenu
 
-@export var main_menu_music_stream:AudioStream
+@export var music_stream: AudioStream
+@export var music_volume_db: float = -15
 
 var scene_to_load_when_play_button_is_pressed:PackedScene = preload("uid://du6nmhclrgepo")
 
@@ -23,7 +24,7 @@ func _ready() -> void:
 	settings_submenu.visibility_changed.connect(_on_settings_submenu_visibility_changed)
 	credits_submenu.visibility_changed.connect(_on_credits_submenu_visibility_changed)
 	
-	AudioAdmin.music_player_manager.play_music(main_menu_music_stream, 0)
+	AudioAdmin.music_player_manager.play_music(music_stream, music_volume_db)
 
 func _on_play_button_was_pressed():
 	Transitions.animate_diamond_wipe(Color.TRANSPARENT, Color.BLACK, 0.5)

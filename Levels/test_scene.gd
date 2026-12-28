@@ -5,10 +5,11 @@ extends Node2D
 @export var short_beep_sound_effect:AudioStream
 @export var click_sound_effect:AudioStream
 
-@export var music_stream:AudioStream
+@export var music_stream: AudioStream
+@export var music_volume_db: float = -15
 
 func _ready() -> void:
-	AudioAdmin.music_player_manager.play_music(music_stream)
+	AudioAdmin.music_player_manager.play_music(music_stream, music_volume_db)
 	
 
 func _input(event: InputEvent) -> void:

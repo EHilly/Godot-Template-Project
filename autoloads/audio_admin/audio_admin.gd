@@ -4,7 +4,8 @@ extends Node
 const SFX_BUS_NAME = "Sfx"
 const MUSIC_BUS_NAME = "Music"
 
-const MAX_VOLUME_DB = 10
+const MAX_VOLUME_DB: float = 10
+const DEFAULT_VOLUME_DB: float = 0
 const INAUDIBLE_VOLUME_DB = -80
 
 @export var sfx_player_manager:SfxPlayerManager

@@ -6,7 +6,7 @@ const INITIAL_NUM_SOUND_EFFECT_PLAYERS:int = 8
 var _active_sound_effect_players:Set = Set.new()
 var _inactive_sound_effect_players:Set = Set.new()
 
-func play_sound_effect(stream:AudioStream):
+func play_sound_effect(stream:AudioStream, target_volume_db: float = AudioAdmin.DEFAULT_VOLUME_DB):
 	var player:AudioStreamPlayer
 	if (_inactive_sound_effect_players.size() == 0):
 		player = _add_sound_effect_player()
@@ -14,6 +14,7 @@ func play_sound_effect(stream:AudioStream):
 		player = _inactive_sound_effect_players.pop()
 	
 	_active_sound_effect_players.add(player)
+	player.volume_db = target_volume_db
 	player.stream = stream
 	player.play()
 

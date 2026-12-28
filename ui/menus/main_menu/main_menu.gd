@@ -44,10 +44,10 @@ func _on_quit_button_was_pressed():
 
 func _on_settings_submenu_visibility_changed():
 	if (!settings_submenu.visible):
+		control_to_focus_upon_switching_to_keyboard_or_controller_navigation = settings_button
 		visible = true
-		settings_button.grab_focus()
 
 func _on_credits_submenu_visibility_changed():
 	if (!credits_submenu.visible):
+		control_to_focus_upon_switching_to_keyboard_or_controller_navigation = credits_button
 		visible = true
-		credits_button.grab_focus()

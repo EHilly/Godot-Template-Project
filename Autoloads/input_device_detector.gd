@@ -5,9 +5,8 @@ signal input_device_type_changed(new_input_device_type: InputDeviceType)
 signal ui_navigation_type_changed(new_ui_navigation_type: UINavigationType)
 
 enum InputDeviceType {
-	UNKNOWN,
-	KEYBOARD_AND_MOUSE,
 	CONTROLLER,
+	KEYBOARD_AND_MOUSE,
 }
 
 enum UINavigationType {

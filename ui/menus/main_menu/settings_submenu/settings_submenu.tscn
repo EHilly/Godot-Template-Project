@@ -6,13 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://balkif8xlldj2" path="res://ui/incrementable_value_ui/incrementable_value_ui.tscn" id="4_pyesf"]
 [ext_resource type="Script" uid="uid://cwyumgag7gtb2" path="res://ui/incrementable_value_ui/incrementable_value_ui.gd" id="5_0mmf1"]
 
-[node name="SettingsSubmenu" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("back_button", "music_volume_incrementable_value_ui", "sfx_volume_incrementable_value_ui", "default_control_to_focus_upon_switching_to_keyboard_or_controller_navigation")]
+[node name="SettingsSubmenu" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("back_button", "music_volume_incrementable_value_ui", "sfx_volume_incrementable_value_ui", "control_to_focus_upon_switching_to_keyboard_or_controller_navigation")]
 script = ExtResource("1_78avr")
 back_button = NodePath("VBox/BackButton")
 music_volume_incrementable_value_ui = NodePath("VBox/MusicVolumeHBox/MusicVolumeUI")
 sfx_volume_incrementable_value_ui = NodePath("VBox/SfxVolumeHBox/SfxVolumeUI")
 test_stream = ExtResource("2_rl12o")
-default_control_to_focus_upon_switching_to_keyboard_or_controller_navigation = NodePath("VBox/BackButton")
+control_to_focus_upon_switching_to_keyboard_or_controller_navigation = NodePath("VBox/MusicVolumeHBox/MusicVolumeUI/HBoxContainer")
 
 [node name="BackgroundImage" type="TextureRect" parent="." unique_id=101043291]
 self_modulate = Color(1, 1, 1, 0)

@@ -33,5 +33,4 @@ func _set_texture_based_on_input_device_type(input_device_type: InputDeviceDetec
 	if (input_device_type == InputDeviceDetector.InputDeviceType.KEYBOARD_AND_MOUSE):
 		texture = texture_when_using_mouse_and_keyboard
 	else:
-		#If we somehow got here with the input device type as UNKNOWN, default to suggesting controller input
 		texture = texture_when_using_controller

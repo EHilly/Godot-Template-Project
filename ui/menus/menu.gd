@@ -1,7 +1,7 @@
 class_name Menu
 extends CanvasLayer
 
-@export var default_control_to_focus_upon_switching_to_keyboard_or_controller_navigation: Control
+@export var control_to_focus_upon_switching_to_keyboard_or_controller_navigation: Control
 
 func _ready():
 	_set_focus_based_on_ui_navigation_type(InputDeviceDetector.current_ui_navigation_type)
@@ -19,5 +19,5 @@ func _set_focus_based_on_ui_navigation_type(ui_navigation_type: InputDeviceDetec
 			if (currently_focused_control != null):
 				currently_focused_control.release_focus()
 		elif (ui_navigation_type == InputDeviceDetector.UINavigationType.KEYBOARD_OR_CONTROLLER):
-			if (currently_focused_control == null and default_control_to_focus_upon_switching_to_keyboard_or_controller_navigation != null):
-				default_control_to_focus_upon_switching_to_keyboard_or_controller_navigation.grab_focus.call_deferred()
+			if (currently_focused_control == null and control_to_focus_upon_switching_to_keyboard_or_controller_navigation != null):
+				control_to_focus_upon_switching_to_keyboard_or_controller_navigation.grab_focus.call_deferred()

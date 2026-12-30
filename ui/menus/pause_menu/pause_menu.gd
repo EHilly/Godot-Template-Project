@@ -30,3 +30,4 @@ func _on_settings_submenu_visibility_changed():
 	if (!settings_submenu.visible):
 		initial_control_to_focus_for_keyboard_or_controller_navigation = settings_button
 		visible = true
+		initial_control_to_focus_for_keyboard_or_controller_navigation = resume_button

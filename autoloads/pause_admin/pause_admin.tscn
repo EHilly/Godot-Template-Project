@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b2qvuvgqvt75t"]
+
+[ext_resource type="PackedScene" uid="uid://c7mdrv44s2e7" path="res://ui/menus/pause_menu/pause_menu.tscn" id="1_cyhlt"]
+[ext_resource type="Script" uid="uid://coxrpenv7s0ea" path="res://autoloads/pause_admin/pause_admin.gd" id="1_mad0a"]
+
+[node name="PauseAdmin" type="Node" unique_id=383332539 node_paths=PackedStringArray("_pause_menu")]
+script = ExtResource("1_mad0a")
+_pause_menu = NodePath("PauseMenu")
+
+[node name="PauseMenu" parent="." unique_id=1672638096 instance=ExtResource("1_cyhlt")]
+visible = false

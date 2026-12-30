@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b2kwgm422lcsn"]
 
 [ext_resource type="Script" uid="uid://c82ocwft1rtpj" path="res://ui/game_over_screen/game_over_screen.gd" id="1_drrw6"]
-[ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://general/sprite/white_square.png" id="2_77436"]
+[ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://General/sprite/white_square.png" id="2_77436"]
 
 [node name="GameOverScreen" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("restart_button")]
 script = ExtResource("1_drrw6")

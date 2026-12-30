@@ -1,11 +1,18 @@
 [gd_scene format=3 uid="uid://b2qvuvgqvt75t"]
 
 [ext_resource type="PackedScene" uid="uid://c7mdrv44s2e7" path="res://ui/menus/pause_menu/pause_menu.tscn" id="1_cyhlt"]
-[ext_resource type="Script" uid="uid://coxrpenv7s0ea" path="res://autoloads/pause_admin/pause_admin.gd" id="1_mad0a"]
+[ext_resource type="Script" uid="uid://coxrpenv7s0ea" path="res://Autoloads/pause_admin/pause_admin.gd" id="1_mad0a"]
+[ext_resource type="Script" uid="uid://0b3xhb6xmspu" path="res://ui/menus/pause_menu/pause_menu.gd" id="3_7qogc"]
 
 [node name="PauseAdmin" type="Node" unique_id=383332539 node_paths=PackedStringArray("_pause_menu")]
 script = ExtResource("1_mad0a")
 _pause_menu = NodePath("PauseMenu")
 
-[node name="PauseMenu" parent="." unique_id=1672638096 instance=ExtResource("1_cyhlt")]
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1672638096 node_paths=PackedStringArray("resume_button", "settings_button", "quit_button", "settings_submenu", "initial_control_to_focus_for_keyboard_or_controller_navigation") instance=ExtResource("1_cyhlt")]
 visible = false
+script = ExtResource("3_7qogc")
+resume_button = NodePath("PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/ResumeButton")
+settings_button = NodePath("PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/SettingsButton")
+quit_button = NodePath("PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/QuitButton")
+settings_submenu = NodePath("SettingsSubmenu")
+initial_control_to_focus_for_keyboard_or_controller_navigation = NodePath("PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/ResumeButton")

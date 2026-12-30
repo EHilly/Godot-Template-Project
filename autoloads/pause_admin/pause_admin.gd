@@ -14,6 +14,8 @@ func _set_is_paused(new_value):
 		get_tree().current_scene.process_mode = Node.PROCESS_MODE_DISABLED
 	else:
 		get_tree().current_scene.process_mode = Node.PROCESS_MODE_INHERIT
+	
+	AudioAdmin.music_player_manager.enable_or_disable_low_pass_filter(_is_paused)
 
 
 func _ready() -> void:

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://de12nvnyte75v"
-path="res://.godot/imported/error_buzz.wav-97ec3b8f3b69e88e68e7f3f2ff8349fa.sample"
+path="res://.godot/imported/error_buzz.wav-d80c6a753b54253ad264824c53e12abe.sample"
 
 [deps]
 
-source_file="res://general/sfx/error_buzz.wav"
-dest_files=["res://.godot/imported/error_buzz.wav-97ec3b8f3b69e88e68e7f3f2ff8349fa.sample"]
+source_file="res://General/sfx/error_buzz.wav"
+dest_files=["res://.godot/imported/error_buzz.wav-d80c6a753b54253ad264824c53e12abe.sample"]
 
 [params]
 

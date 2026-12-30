@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://du6nmhclrgepo"]
 
-[ext_resource type="Script" uid="uid://cw6mjmccaqms1" path="res://levels/test_scene.gd" id="1_ohqux"]
-[ext_resource type="AudioStream" uid="uid://de12nvnyte75v" path="res://general/sfx/error_buzz.wav" id="2_a47p7"]
-[ext_resource type="AudioStream" uid="uid://ce2vcfwkb6xyr" path="res://general/sfx/short_beep.wav" id="3_ah1fx"]
-[ext_resource type="AudioStream" uid="uid://b58omhlwxlw0c" path="res://general/sfx/click.wav" id="4_vrunm"]
-[ext_resource type="AudioStream" uid="uid://cdhk6llypaqfc" path="res://general/music/Loop_Fighting_Evil_Mummies_04.wav" id="5_f3iph"]
+[ext_resource type="Script" uid="uid://cw6mjmccaqms1" path="res://Levels/test_scene.gd" id="1_ohqux"]
+[ext_resource type="AudioStream" uid="uid://de12nvnyte75v" path="res://General/sfx/error_buzz.wav" id="2_a47p7"]
+[ext_resource type="AudioStream" uid="uid://ce2vcfwkb6xyr" path="res://General/sfx/short_beep.wav" id="3_ah1fx"]
+[ext_resource type="AudioStream" uid="uid://b58omhlwxlw0c" path="res://General/sfx/click.wav" id="4_vrunm"]
+[ext_resource type="AudioStream" uid="uid://cdhk6llypaqfc" path="res://General/Music/Loop_Fighting_Evil_Mummies_04.wav" id="5_f3iph"]
 [ext_resource type="Texture2D" uid="uid://dw7618at1c3m4" path="res://ui/incrementable_value_ui/flairs_sheet_double.png" id="6_a47p7"]
 
 [node name="TestScene" type="Node2D" unique_id=246965807 node_paths=PackedStringArray("sprite")]

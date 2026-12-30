@@ -15,9 +15,6 @@ func _ready() -> void:
 	
 	settings_submenu.visibility_changed.connect(_on_settings_submenu_visibility_changed)
 
-func _on_resume_button_was_pressed():
-	pass
-
 func _on_quit_button_was_pressed():
 	visible = false
 	GameSceneAdmin.change_game_scene(GameSceneAdmin.GameSceneID.MAIN_MENU)

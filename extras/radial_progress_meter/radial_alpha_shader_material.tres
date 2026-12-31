@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d25hgk37s102g"]
+
+[ext_resource type="Shader" uid="uid://xho60uw4siik" path="res://extras/radial_progress_meter/radial_alpha.gdshader" id="1_0cicu"]
+
+[resource]
+shader = ExtResource("1_0cicu")
+shader_parameter/progress = 1.0
+shader_parameter/is_atlas_texture = false
+shader_parameter/atlas_size = Vector2(1, 1)
+shader_parameter/region_size = Vector2(1, 1)
+shader_parameter/region_top_left_coordinates = Vector2(0, 0)

@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cfih1ly4pl13p"]
+
+[ext_resource type="Texture2D" uid="uid://70p5dtio7fws" path="res://general/sprite/white_circle.png" id="1_yo5ll"]
+[ext_resource type="Script" uid="uid://b0ebncs3wctpk" path="res://extras/radial_progress_meter/radial_progress_meter.gd" id="2_kqc5l"]
+
+[sub_resource type="Shader" id="Shader_kqc5l"]
+code = "shader_type canvas_item;
+
+uniform float progress : hint_range(0.0, 1.0) = 1.0;
+
+uniform bool is_atlas_texture = false;
+uniform vec2 atlas_size = vec2(1, 1);
+uniform vec2 region_size = vec2(1, 1);
+uniform vec2 region_top_left_coordinates = vec2(0, 0);
+
+vec2 get_uv_normalized_to_atlas_region(vec2 uv) {
+	if (is_atlas_texture) {
+		vec2 region_top_left_uv = region_top_left_coordinates / atlas_size;
+		vec2 region_size_in_uv_units = region_size / atlas_size;
+		
+		vec2 uv_relative_to_top_left_of_region = uv - region_top_left_uv;
+		vec2 normalized_coordinates_within_region = uv_relative_to_top_left_of_region / region_size_in_uv_units;
+		return normalized_coordinates_within_region;
+	} else {
+		return uv;
+	}
+}
+
+void fragment() {
+	vec2 corrected_uv = get_uv_normalized_to_atlas_region(UV);
+	vec2 uv_relative_to_center = corrected_uv - vec2(0.5, 0.5);
+	
+	float angle = atan(uv_relative_to_center.y, uv_relative_to_center.x); //yields values from -PI to PI
+	float positive_angle = (angle + PI); //Get it within the range [0, 2PI]
+	float shifted_angle = mod(positive_angle+(1.5*PI), (2.0*PI)); //shift the angle 90 degrees clockwise, then normalize back to the range [0, 2PI]
+	float angle_as_ratio_of_full_circle = shifted_angle / (2.0 * PI);
+
+	if (COLOR.a > 0.0) {
+		if (angle_as_ratio_of_full_circle <= progress) {
+			COLOR.a = 1.0;
+		} else {
+			COLOR.a = 0.0;
+		}
+	}
+	
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rj886"]
+shader = SubResource("Shader_kqc5l")
+shader_parameter/progress = 1.0
+shader_parameter/is_atlas_texture = false
+shader_parameter/atlas_size = Vector2(1, 1)
+shader_parameter/region_size = Vector2(1, 1)
+shader_parameter/region_top_left_coordinates = Vector2(0, 0)
+
+[node name="RadialProgressMeter" type="Sprite2D" unique_id=1349201555]
+material = SubResource("ShaderMaterial_rj886")
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_yo5ll")
+script = ExtResource("2_kqc5l")

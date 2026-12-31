@@ -10,6 +10,8 @@ extends Node2D
 
 @export var sprite: Sprite2D
 
+@export var radial_progress_meter: RadialProgressMeter
+
 func _ready() -> void:
 	AudioAdmin.music_player_manager.play_music(music_stream, music_volume_db)
 	
@@ -19,6 +21,8 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if (event.is_action_pressed("up")):
+		radial_progress_meter.progress_proportion.value = 0
+		create_tween().tween_property(radial_progress_meter.progress_proportion, "value", 1, 4)
 		AudioAdmin.sfx_player_manager.play_sound_effect(error_sound_effect)
 	if (event.is_action_pressed("left")):
 		Transitions.animate_diamond_wipe(Color.BLACK, Color.TRANSPARENT, 1)

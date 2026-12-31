@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bm4eti4c7pyko"]
 
-[ext_resource type="Script" uid="uid://ygh688ftt1q5" path="res://autoloads/Transitions/transitions.gd" id="1_dws28"]
-[ext_resource type="Shader" uid="uid://dp05uh1lyaxr" path="res://autoloads/Transitions/diamond_grid.gdshader" id="2_ka0nv"]
+[ext_resource type="Script" uid="uid://ygh688ftt1q5" path="res://autoloads/transitions/transitions.gd" id="1_dws28"]
+[ext_resource type="Shader" uid="uid://dp05uh1lyaxr" path="res://autoloads/transitions/diamond_grid.gdshader" id="2_ka0nv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n68ev"]
 shader = ExtResource("2_ka0nv")

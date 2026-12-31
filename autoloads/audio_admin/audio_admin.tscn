@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bnj6ffacgsp30"]
 
-[ext_resource type="Script" uid="uid://dpmovvk4mjt2h" path="res://Autoloads/audio_admin/audio_admin.gd" id="1_sxafb"]
-[ext_resource type="Script" uid="uid://din2illnrstwe" path="res://Autoloads/audio_admin/sfx_player_manager.gd" id="2_ljnys"]
-[ext_resource type="Script" uid="uid://b650mi6xx5soq" path="res://Autoloads/audio_admin/music_player_manager.gd" id="3_sfiyr"]
+[ext_resource type="Script" uid="uid://dpmovvk4mjt2h" path="res://autoloads/audio_admin/audio_admin.gd" id="1_sxafb"]
+[ext_resource type="Script" uid="uid://din2illnrstwe" path="res://autoloads/audio_admin/sfx_player_manager.gd" id="2_ljnys"]
+[ext_resource type="Script" uid="uid://b650mi6xx5soq" path="res://autoloads/audio_admin/music_player_manager.gd" id="3_sfiyr"]
 
 [node name="AudioAdmin" type="Node" unique_id=1703948717 node_paths=PackedStringArray("sfx_player_manager", "music_player_manager")]
 script = ExtResource("1_sxafb")

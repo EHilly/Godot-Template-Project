@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dc13fl0kuwqm5"]
 
 [ext_resource type="Script" uid="uid://mtwrh6u0x7ci" path="res://ui/victory_screen/victory_screen.gd" id="1_axvl8"]
-[ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://General/sprite/white_square.png" id="3_3o47h"]
+[ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://general/sprite/white_square.png" id="3_3o47h"]
 
 [node name="VictoryScreen" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("restart_button")]
 script = ExtResource("1_axvl8")

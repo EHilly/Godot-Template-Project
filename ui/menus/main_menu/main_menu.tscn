@@ -2,14 +2,12 @@
 
 [ext_resource type="Script" uid="uid://6b5ltwdwu64w" path="res://ui/menus/main_menu/main_menu.gd" id="1_uni0y"]
 [ext_resource type="AudioStream" uid="uid://dw75bhqaj3dqx" path="res://ui/menus/main_menu/Loop_NeverLettingGo_00.wav" id="2_0rrps"]
-[ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://General/sprite/white_square.png" id="3_gpubi"]
+[ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://general/sprite/white_square.png" id="3_gpubi"]
 [ext_resource type="Theme" uid="uid://ba624b86ssus5" path="res://ui/_master_theme/master_theme.tres" id="4_tn877"]
 [ext_resource type="PackedScene" uid="uid://bwslel0p2trhy" path="res://ui/menus/settings_submenu/settings_submenu.tscn" id="5_30wi2"]
 [ext_resource type="Script" uid="uid://dl1nof4qajn0a" path="res://ui/menus/hover_listener.gd" id="5_m57jf"]
 [ext_resource type="Script" uid="uid://oo3enmfd2dji" path="res://ui/menus/animate_on_focus_component.gd" id="7_0rrps"]
 [ext_resource type="PackedScene" uid="uid://bhgdiqhkva4rt" path="res://ui/menus/main_menu/credits_submenu.tscn" id="7_r2gs1"]
-[ext_resource type="Script" uid="uid://c755qf8cmeakh" path="res://ui/menus/settings_submenu/settings_submenu.gd" id="8_gpubi"]
-[ext_resource type="Script" uid="uid://bxutttvgrbrgu" path="res://ui/menus/submenu.gd" id="10_tn877"]
 
 [node name="MainMenu" type="CanvasLayer" unique_id=1672638096 node_paths=PackedStringArray("play_button", "settings_button", "credits_button", "quit_button", "settings_submenu", "credits_submenu", "initial_control_to_focus_for_keyboard_or_controller_navigation")]
 script = ExtResource("1_uni0y")
@@ -115,16 +113,8 @@ script = ExtResource("7_0rrps")
 target_control = NodePath("..")
 metadata/_custom_type_script = "uid://oo3enmfd2dji"
 
-[node name="SettingsSubmenu" type="CanvasLayer" parent="." unique_id=288300141 node_paths=PackedStringArray("back_button", "music_volume_incrementable_value_ui", "sfx_volume_incrementable_value_ui", "initial_control_to_focus_for_keyboard_or_controller_navigation") instance=ExtResource("5_30wi2")]
+[node name="SettingsSubmenu" parent="." unique_id=288300141 instance=ExtResource("5_30wi2")]
 visible = false
-script = ExtResource("8_gpubi")
-back_button = NodePath("PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/BackButton")
-music_volume_incrementable_value_ui = NodePath("PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/MusicVolumeHBox/MusicVolumeUI")
-sfx_volume_incrementable_value_ui = NodePath("PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/SfxVolumeHBox/SfxVolumeUI")
-test_stream = ExtResource("2_0rrps")
-initial_control_to_focus_for_keyboard_or_controller_navigation = NodePath("PanelContainer/MarginContainer/VBox/MarginContainer/VBoxContainer/BackButton")
 
-[node name="CreditsSubmenu" type="CanvasLayer" parent="." unique_id=1782850706 node_paths=PackedStringArray("initial_control_to_focus_for_keyboard_or_controller_navigation") instance=ExtResource("7_r2gs1")]
+[node name="CreditsSubmenu" parent="." unique_id=1782850706 instance=ExtResource("7_r2gs1")]
 visible = false
-script = ExtResource("10_tn877")
-initial_control_to_focus_for_keyboard_or_controller_navigation = NodePath("BackgroundImage/VBoxContainer/PanelContainer/MarginContainer")

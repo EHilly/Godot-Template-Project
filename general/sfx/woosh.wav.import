@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://jxgmvqs7wkyv"
-path="res://.godot/imported/woosh.wav-6f5969d4323660aff34c2867511ff489.sample"
+path="res://.godot/imported/woosh.wav-c84051abe89b28e9fce3544a187d7b98.sample"
 
 [deps]
 
-source_file="res://General/sfx/woosh.wav"
-dest_files=["res://.godot/imported/woosh.wav-6f5969d4323660aff34c2867511ff489.sample"]
+source_file="res://general/sfx/woosh.wav"
+dest_files=["res://.godot/imported/woosh.wav-c84051abe89b28e9fce3544a187d7b98.sample"]
 
 [params]
 

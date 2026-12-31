@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://0b3xhb6xmspu" path="res://ui/menus/pause_menu/pause_menu.gd" id="1_bom27"]
 [ext_resource type="AudioStream" uid="uid://dw75bhqaj3dqx" path="res://ui/menus/main_menu/Loop_NeverLettingGo_00.wav" id="2_4jxyn"]
 [ext_resource type="Script" uid="uid://dl1nof4qajn0a" path="res://ui/menus/hover_listener.gd" id="3_cbq6n"]
-[ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://General/sprite/white_square.png" id="4_7itwg"]
+[ext_resource type="Texture2D" uid="uid://chp5778a8vayt" path="res://general/sprite/white_square.png" id="4_7itwg"]
 [ext_resource type="Script" uid="uid://oo3enmfd2dji" path="res://ui/menus/animate_on_focus_component.gd" id="5_bfx05"]
 [ext_resource type="PackedScene" uid="uid://bwslel0p2trhy" path="res://ui/menus/settings_submenu/settings_submenu.tscn" id="5_yio2i"]
 [ext_resource type="Script" uid="uid://c755qf8cmeakh" path="res://ui/menus/settings_submenu/settings_submenu.gd" id="6_vwn22"]

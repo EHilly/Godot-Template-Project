@@ -1,10 +1,10 @@
 [gd_resource type="Theme" format=3 uid="uid://ba624b86ssus5"]
 
 [ext_resource type="StyleBox" uid="uid://cwgk2jl5ont16" path="res://ui/_master_theme/button/button_normal_stylebox.tres" id="1_dsmnb"]
-[ext_resource type="AudioStream" uid="uid://b58omhlwxlw0c" path="res://General/sfx/click.wav" id="1_jml4e"]
+[ext_resource type="AudioStream" uid="uid://b58omhlwxlw0c" path="res://general/sfx/click.wav" id="1_jml4e"]
 [ext_resource type="Texture2D" uid="uid://cet6eoirdxqjm" path="res://ui/_master_theme/button/button_square_gloss.png" id="2_dsmnb"]
-[ext_resource type="AudioStream" uid="uid://cj60eouonpj1d" path="res://General/sfx/click_heavy.wav" id="2_ifql1"]
-[ext_resource type="AudioStream" uid="uid://de12nvnyte75v" path="res://General/sfx/error_buzz.wav" id="3_45smd"]
+[ext_resource type="AudioStream" uid="uid://cj60eouonpj1d" path="res://general/sfx/click_heavy.wav" id="2_ifql1"]
+[ext_resource type="AudioStream" uid="uid://de12nvnyte75v" path="res://general/sfx/error_buzz.wav" id="3_45smd"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_l802w"]
 random_pitch = 1.0594631
